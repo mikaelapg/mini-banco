@@ -50,7 +50,7 @@ public class NotificacaoConsumer {
             return;
         }
 
-        log.info("📩 Notificando: transferencia de R$ {} da conta {} para a conta {}",
+        log.info("Notificando: transferencia de R$ {} da conta {} para a conta {}",
                 evento.get("valor").asText(),
                 evento.get("contaOrigem").asText(),
                 evento.get("contaDestino").asText());

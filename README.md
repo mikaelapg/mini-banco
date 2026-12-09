@@ -1,4 +1,4 @@
-# 🏦 Mini Banco
+# Mini Banco
 
 API de transferências bancárias em **Java 21 + Spring Boot 3**, com foco nos problemas reais de sistemas financeiros:
 **idempotência, concorrência, consistência entre banco e mensageria (padrão Outbox) e processamento assíncrono com Kafka**.
@@ -50,11 +50,11 @@ curl -X POST localhost:8080/transferencias \
 curl localhost:8080/contas
 ```
 
-Olhe o console: você vai ver o OutboxPublisher publicando e o consumidor logando `📩 Notificando...`.
+Olhe o console: você vai ver o OutboxPublisher publicando e o consumidor logando `Notificando...`.
 
 ---
 
-# 🧭 Decisões técnicas
+# Decisões técnicas
 
 ## Mapa do código
 
@@ -63,7 +63,7 @@ Olhe o console: você vai ver o OutboxPublisher publicando e o consumidor logand
 | 1 | `conta/Conta.java` | BigDecimal, `@Version` | "Por que não usar double?" / "Dois saques ao mesmo tempo?" |
 | 2 | `transferencia/TransferenciaRequest.java` | DTO, record, validação | "Por que não expor a entidade?" |
 | 3 | `transferencia/TransferenciaController.java` | Camadas, REST, status 201 | "Como você estrutura uma API?" |
-| 4 | `transferencia/TransferenciaService.java` ⭐ | `@Transactional`, idempotência, Outbox | "Cliente cobrado 2x?" / "Banco salvou mas Kafka falhou?" |
+| 4 | `transferencia/TransferenciaService.java` | `@Transactional`, idempotência, Outbox | "Cliente cobrado 2x?" / "Banco salvou mas Kafka falhou?" |
 | 5 | `outbox/OutboxPublisher.java` | Kafka producer, chave e partição | "Como garantir a ordem dos eventos?" |
 | 6 | `notificacao/NotificacaoConsumer.java` | Kafka consumer, idempotência | "Mensagem pode chegar 2x?" / "Por que mensageria?" |
 | 7 | `notificacao/KafkaConfig.java` | Retry + DLT | "E se a mensagem falhar sempre?" |
