@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: mini-banco
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/minibanco
+    username: minibanco
+    password: minibanco
+
+  jpa:
+    hibernate:
+      ddl-auto: update   # cria as tabelas automaticamente (bom para estudo; em producao usa-se Flyway/Liquibase)
+    show-sql: true       # mostra o SQL no console: otimo para ver o @Version funcionando
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      # Mandamos o evento como texto JSON (String). Simples de entender e de debugar.
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all          # so considera enviado quando todas as replicas confirmarem (mais seguro)
+    consumer:
+      group-id: notificacao
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+app:
+  kafka:
+    topico-transferencias: transferencias
